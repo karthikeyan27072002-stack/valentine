@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Forever ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background: radial-gradient(circle at top,#1a001f,#000);
+    overflow:hidden;
+    color:white;
+}
+
+p,h2{
+    
+    font-style: italic;
+    padding: 20px;
+
+}
+
+/* STAR SKY */
+.star{
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* CENTER CARD */
+.card{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:380px;
+    max-width:90%;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    box-shadow:0 0 40px rgba(255,0,120,0.4);
+    text-align:center;
+    animation:fadeIn 1.5s ease;
+
+    /* FIXED EXPANSION */
+    height:auto;
+    min-height:200px;
+    overflow:visible;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translate(-50%,-40%);}
+    to{opacity:1; transform:translate(-50%,-50%);}
+}
+
+/* h1{color:#000;margin-bottom:10px;font-size:26px;} */
+
+button{
+    padding:12px 30px;
+    margin:15px 5px;
+    border:none;
+    border-radius:50px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#unlockBtn{background:#ff2e63;color:white;}
+#yes{background:#00c853;color:white;box-shadow:0 0 20px lime;}
+#no{background:#ff1744;color:white;position:absolute;}
+
+#celebrate,#main,#letter{display:none;}
+
+/* Ring */
+.ring{
+    font-size:70px;
+    animation:pulse 1s infinite alternate;
+}
+@keyframes pulse{
+    from{transform:scale(1);}
+    to{transform:scale(1.2);}
+}
+
+/* MULTI-LINE TYPING */
+.typing{
+    white-space:normal;
+    line-height:1.7;
+}
+
+.typing span{
+    opacity:0;
+    animation:fadeLetter 0.05s forwards;
+}
+
+@keyframes fadeLetter{
+    to{opacity:1;}
+}
+
+/* Petals */
+.petal{
+    position:fixed;
+    top:-10px;
+    font-size:18px;
+    animation:fall linear forwards;
+}
+@keyframes fall{
+    to{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* Glow sync effect */
+.glow{
+    animation:musicGlow 1s infinite alternate;
+}
+@keyframes musicGlow{
+    from{box-shadow:0 0 20px #ff2e63;}
+    to{box-shadow:0 0 50px #ff2e63;}
+}
+</style>
+</head>
+
+<body>
+<img src="">
+<audio id="song" loop>
+<source src="Nee-Kavithaigala.mp3" type="audio/mp3">
+</audio>
+
+<!-- PASSWORD SCREEN -->
+<div class="card" id="lock">
+<h2>Enter Our Secret Code Swathy❤️🔐</h2>
+<br>
+<input type="password" id="pass" placeholder="Enter password" 
+style="padding:10px;border-radius:10px;border:none;text-align:center;">
+<br>
+<button id="unlockBtn" onclick="unlock()">Unlock ❤️</button>
+</div>
+
+<!-- MAIN PROPOSAL -->
+<div class="card" id="main">
+<h3> Oii Chlo kutty ❤️ </h3>
+<p>You are my favorite melody 🎶</p>
+<p> <b> Will you be my valentine forever? 💍 </b></p>
+<button id="yes" onclick="sayYes()">YES</button>
+<button id="no" onmouseover="moveNo()">NO</button>
+</div>
+
+<!-- CELEBRATION -->
+<div class="card" id="celebrate">
+<div class="ring">💍</div>
+<h1>She Said YES ❤️</h1>
+<button onclick="showLetter()">Read My Letter 💌</button>
+</div>
+
+<!-- LOVE LETTER -->
+<div class="card glow" id="letter">
+<h1 style="font-style: italic;"> Luv u more naii 💋💌</h1>
+<p class="typing" id="loveText">
+Hey My Beautiful,
+
+Happy Valentine’s Day to the girl who makes my heart smile every single day. Loving you is the best thing that ever happened to me. I’m lucky to call you mine.
+
+I love you more than words can say ❤️
+
+Always yours,
+Karthik💋❤️ 
+
+</p>
+
+</div>
+
+<script>
+
+/* STAR SKY */
+for(let i=0;i<120;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.top=Math.random()*100+"vh";
+s.style.left=Math.random()*100+"vw";
+document.body.appendChild(s);
+}
+
+/* TYPEWRITER FUNCTION */
+function typeWriterEffect(elementId,speed=40){
+    const element=document.getElementById(elementId);
+    const text=element.innerHTML.trim();
+    element.innerHTML="";
+    let i=0;
+    function type(){
+        if(i<text.length){
+            const span=document.createElement("span");
+            span.textContent=text.charAt(i);
+            span.style.animationDelay=(i*speed)+"ms";
+            element.appendChild(span);
+            i++;
+            setTimeout(type,speed);
+        }
+    }
+    type();
+}
+
+/* UNLOCK */
+function unlock(){
+let p=document.getElementById("pass").value;
+if(p==="ks"){
+document.getElementById("lock").style.display="none";
+document.getElementById("main").style.display="block";
+let audio=document.getElementById("song");
+audio.volume=0;
+audio.play();
+
+let fade=setInterval(()=>{
+if(audio.volume<0.8){
+audio.volume+=0.05;
+}else{clearInterval(fade);}
+},200);
+}
+else{
+alert("Wrong Password 😏");
+}
+}
+
+/* MOVE NO BUTTON */
+function moveNo(){
+let btn=document.getElementById("no");
+btn.style.top=Math.random()*200+"px";
+btn.style.left=Math.random()*200+"px";
+}
+
+/* YES CLICK */
+function sayYes(){
+document.getElementById("main").style.display="none";
+document.getElementById("celebrate").style.display="block";
+
+for(let i=0;i<60;i++){
+let p=document.createElement("div");
+p.className="petal";
+p.innerHTML="🌹";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),5000);
+}
+}
+
+/* SHOW LETTER */
+function showLetter(){
+document.getElementById("celebrate").style.display="none";
+document.getElementById("letter").style.display="block";
+
+typeWriterEffect("loveText",35);
+}
+
+</script>
+
+</body>
+</html>
